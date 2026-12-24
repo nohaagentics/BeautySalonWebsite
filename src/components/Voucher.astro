@@ -1,0 +1,75 @@
+---
+import { Image } from 'astro:assets';
+import wall from '../assets/photos/wall2.jpg';
+import { site } from '../data/site';
+import { strings, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = strings[lang].voucher;
+const fill = (text: string) => text.replace('{amount}', String(site.voucherDefault));
+const whatsapp = `https://wa.me/${site.phone.slice(1)}?text=${encodeURIComponent(fill(t.message))}`;
+const email = `mailto:${site.email}?subject=${encodeURIComponent(fill(t.subject))}&body=${encodeURIComponent(fill(t.message))}`;
+---
+<section id="vouchers" class="wood" data-subject={t.subject} data-message={t.message}>
+  <Image class="wall" src={wall} alt="" widths={[900, 1800]} sizes="100vw" />
+  <div class="band content">
+    <div class="card">
+      <p class="name">{site.name}</p>
+      <p class="amount">CHF <span data-amount>{site.voucherDefault}</span></p>
+      <p class="muted">{t.card}</p>
+    </div>
+    <div class="order">
+      <h2 class="title">{t.title}</h2>
+      <p>{t.text}</p>
+      <fieldset>
+        <legend class="visually-hidden">{t.amount}</legend>
+        {site.voucherAmounts.map((amount) => (
+          <label class="chip">
+            <input type="radio" name="amount" value={amount} checked={amount === site.voucherDefault} />
+            <span>{amount}</span>
+          </label>
+        ))}
+      </fieldset>
+      <div class="actions">
+        <a class="button primary" data-via="whatsapp" href={whatsapp}>{t.whatsapp}</a>
+        <a class="button" data-via="email" href={email}>{t.email}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { emailUrl, fill, whatsappUrl } from '../scripts/request';
+
+  const section = document.querySelector<HTMLElement>('#vouchers')!;
+  const update = () => {
+    const amount = section.querySelector<HTMLInputElement>('[name=amount]:checked')!.value;
+    const message = fill(section.dataset.message!, { amount });
+    section.querySelector('[data-amount]')!.textContent = amount;
+    section.querySelector<HTMLAnchorElement>('[data-via=whatsapp]')!.href = whatsappUrl(message);
+    section.querySelector<HTMLAnchorElement>('[data-via=email]')!.href = emailUrl(
+      fill(section.dataset.subject!, { amount }),
+      message,
+    );
+  };
+  section.addEventListener('change', update);
+  update(); // Browsers may restore an earlier choice on reload.
+</script>
+
+<style>
+  section { overflow: hidden; }
+  .content { position: relative; display: flex; flex-wrap: wrap; gap: 40px 72px; align-items: center; }
+  .card {
+    flex: 1.1 1 340px; min-width: 0; aspect-ratio: 8 / 5; padding: clamp(24px, 3vw, 44px); background: var(--paper);
+    display: flex; flex-direction: column; justify-content: space-between;
+    box-shadow: 0 2px 3px rgb(50 28 8 / 0.35), 14px 26px 44px rgb(50 28 8 / 0.38);
+  }
+  .name { font: 500 clamp(24px, 2.3vw, 32px)/1.05 var(--serif); }
+  .amount { font: 500 clamp(56px, 7vw, 104px)/0.9 var(--serif); letter-spacing: -0.01em; font-variant-numeric: lining-nums; }
+  .order { flex: 1 1 340px; min-width: 0; padding: clamp(28px, 3.5vw, 52px); background: var(--paper); display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+  fieldset { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip span { min-width: 62px; border-color: var(--ink); }
+  :global(html:not(.js)) fieldset { display: none; }
+  @media (max-width: 720px) { .order { flex-basis: 100%; } }
+</style>

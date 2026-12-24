@@ -1,0 +1,107 @@
+{
+  "order": 3,
+  "adviceChecked": false,
+  "photo": "clay",
+  "photoPosition": "38% 40%",
+  "services": [
+    "dermabrasion"
+  ],
+  "de": {
+    "slug": "dermabrasion",
+    "title": "Dermabrasion für das Gesicht",
+    "short": "Dermabrasion",
+    "photoAlt": "Tonmaske wird am Ende einer Behandlung aufgetragen",
+    "lead": "Feine Kristalle und sanfter Sog lösen fahle, oberflächliche Haut. Danach folgen Serum, Pflege und Maske.",
+    "steps": [
+      {
+        "title": "Tiefenreinigung",
+        "text": "Ihre Haut wird gereinigt und mit Peeling und AHA vorbereitet."
+      },
+      {
+        "title": "Feine Kristalle",
+        "text": "Das Gerät poliert die Hautoberfläche mit winzigen Kristallen und sanftem Sog."
+      },
+      {
+        "title": "Serum und Pflege",
+        "text": "Serum und Creme kommen auf die frische Haut."
+      },
+      {
+        "title": "Maske",
+        "text": "Eine Maske beruhigt die Haut, bevor Sie gehen."
+      }
+    ],
+    "goodFor": [
+      "Fahle oder ungleichmässig wirkende Haut",
+      "Raue Hautstellen",
+      "Gross wirkende Poren und Unreinheiten"
+    ],
+    "tellBefore": [
+      "Aktive, entzündete Unreinheiten",
+      "Ein kürzliches Peeling oder Sonnenbrand",
+      "Hautmedikamente, die Sie anwenden"
+    ],
+    "aftercare": [
+      "Täglich Sonnenschutz tragen",
+      "Einige Tage auf Sauna und Peelings verzichten"
+    ],
+    "faq": [
+      {
+        "question": "Wie viele Behandlungen sind sinnvoll?",
+        "answer": "Meist 6 bis 10. Die ersten vier im Wochenabstand, danach einmal im Monat."
+      },
+      {
+        "question": "Ist das ein chemisches Peeling?",
+        "answer": "Nein. Die Kristalle wirken mechanisch an der Hautoberfläche."
+      }
+    ]
+  },
+  "en": {
+    "slug": "dermabrasion",
+    "title": "Dermabrasion facial",
+    "short": "Dermabrasion",
+    "photoAlt": "Clay mask being brushed on at the end of a facial",
+    "lead": "Fine crystals and light suction lift away dull surface skin, followed by serum, care and a mask.",
+    "steps": [
+      {
+        "title": "Deep cleansing",
+        "text": "Your skin is cleansed and prepared with a peel and AHA."
+      },
+      {
+        "title": "Fine crystals",
+        "text": "The device polishes the surface of the skin with tiny crystals and light suction."
+      },
+      {
+        "title": "Serum and care",
+        "text": "Serum and cream go on while the skin is fresh."
+      },
+      {
+        "title": "Mask",
+        "text": "A mask calms the skin before you leave."
+      }
+    ],
+    "goodFor": [
+      "Dull or uneven-looking skin",
+      "Rough patches",
+      "Large-looking pores and blemishes"
+    ],
+    "tellBefore": [
+      "Active, inflamed blemishes",
+      "A recent peel or sunburn",
+      "Skin medication you are using"
+    ],
+    "aftercare": [
+      "Use sun protection every day",
+      "Skip sauna and peels for a few days"
+    ],
+    "faq": [
+      {
+        "question": "How many treatments make sense?",
+        "answer": "Usually 6 to 10. The first four are a week apart, then once a month."
+      },
+      {
+        "question": "Is it the same as a chemical peel?",
+        "answer": "No. The crystals work mechanically on the surface of the skin."
+      }
+    ]
+  }
+}

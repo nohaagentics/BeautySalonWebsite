@@ -1,0 +1,82 @@
+---
+import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource/figtree/latin-400.css';
+import '@fontsource/figtree/latin-600.css';
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import clay from '../assets/photos/clay.jpg';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { hours, site } from '../data/site';
+import { strings, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** This page's address in both languages. */
+  alternates: Record<Lang, string>;
+  draftNote?: string;
+  /** Pages without the booking form point to the one on the homepage. */
+  bookHref?: string;
+}
+const { lang, title, description, alternates, draftNote, bookHref = '#book' } = Astro.props;
+const absolute = (path: string) => new URL(path, site.url).href;
+const share = await getImage({ src: clay, width: 1180, height: 620, fit: 'cover', format: 'jpg' });
+const day = (dayOfWeek: string[], { opens, closes }: { opens: string; closes: string }) => ({
+  '@type': 'OpeningHoursSpecification', dayOfWeek, opens, closes,
+});
+const studio = {
+  '@context': 'https://schema.org',
+  '@type': 'BeautySalon',
+  '@id': `${site.url}/#studio`,
+  name: site.name,
+  url: absolute('/'),
+  image: absolute(share.src),
+  telephone: site.phone,
+  email: site.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.street,
+    postalCode: site.postcode,
+    addressLocality: site.town,
+    addressRegion: 'AG',
+    addressCountry: 'CH',
+  },
+  openingHoursSpecification: [
+    day(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], hours.weekday),
+    day(['Saturday'], hours.saturday),
+  ],
+};
+---
+<!doctype html>
+<html lang={strings[lang].locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {!site.launched && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={absolute(alternates[lang])} />
+    <link rel="alternate" hreflang="de" href={absolute(alternates.de)} />
+    <link rel="alternate" hreflang="en" href={absolute(alternates.en)} />
+    <link rel="alternate" hreflang="x-default" href={absolute(alternates.de)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#2f4238" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={absolute(alternates[lang])} />
+    <meta property="og:image" content={absolute(share.src)} />
+    <meta property="og:locale" content={lang === 'de' ? 'de_CH' : 'en_GB'} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(studio)} />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">{strings[lang].skip}</a>
+    <Header lang={lang} alternate={alternates[lang === 'de' ? 'en' : 'de']} bookHref={bookHref} />
+    <main id="main"><slot /></main>
+    <Footer lang={lang} draftNote={draftNote} />
+  </body>
+</html>

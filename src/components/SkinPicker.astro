@@ -1,0 +1,86 @@
+---
+import { Image } from 'astro:assets';
+import { strings, type Lang } from '../i18n';
+import { getOffers } from '../lib/catalogue';
+import { photos } from '../lib/photos';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = strings[lang].skin;
+const offers = await getOffers(lang);
+const suggestions = (
+  [
+    ['blemishes', 'acne', 'facial', '50% 50%'],
+    ['lines', 'radio-frequency', 'rf', '50% 40%'],
+    ['dull', 'dermabrasion', 'clay', '40% 40%'],
+    ['eyes', 'eye-care', 'eyes', '70% 40%'],
+    ['brows', 'brow-threading', 'thread', '45% 50%'],
+    ['hair', 'facial-hair', 'thread', '20% 60%'],
+  ] as const
+).map(([concern, service, photo, position]) => {
+  const offer = offers.find((o) => o.id === service);
+  if (!offer) throw new Error(`The skin picker suggests an unknown service: ${service}`);
+  return { concern, offer, photo: photos[photo], position };
+});
+---
+<section id="skin" class="band sand">
+  <h2 class="title">{t.title}</h2>
+  <div class="picker">
+    <div class="concerns" role="group" aria-label={t.title}>
+      {suggestions.map(({ concern }, i) => (
+        <button type="button" data-concern={concern} aria-pressed={i === 0 ? 'true' : 'false'}>{t.concerns[concern]}</button>
+      ))}
+    </div>
+    <div class="answers" aria-live="polite">
+      {suggestions.map(({ concern, offer, photo, position }, i) => (
+        <article data-answer={concern} hidden={i !== 0}>
+          <div class="picture">
+            <Image class="photo" src={photo} alt="" widths={[360, 706]} sizes="(max-width: 720px) 100vw, 27vw" style={`object-position:${position}`} />
+          </div>
+          <div class="text">
+            <p class="muted">{t.suggest}</p>
+            <h3>{offer.name}</h3>
+            <p>{offer.text}</p>
+            <p class="facts">{offer.duration ?? strings[lang].prices.noDuration}, {offer.price}</p>
+            <a class="button primary" href="#book" data-book={offer.id}>{t.book}</a>
+            <a class="link" href={offer.href}>{t.more}</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-concern]');
+  buttons.forEach((button) =>
+    button.addEventListener('click', () => {
+      buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+      document.querySelectorAll<HTMLElement>('[data-answer]').forEach((answer) => {
+        answer.hidden = answer.dataset.answer !== button.dataset.concern;
+      });
+    }),
+  );
+</script>
+
+<style>
+  .title { max-width: 760px; }
+  .picker { display: flex; flex-wrap: wrap; gap: 36px 72px; margin-top: 44px; align-items: stretch; }
+  .concerns { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; }
+  .concerns button {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 15px 0;
+    background: none; border: 0; border-bottom: 1px solid var(--line); color: var(--muted); text-align: left;
+    font: 500 clamp(27px, 2.6vw, 36px)/1.05 var(--serif); letter-spacing: -0.01em;
+  }
+  .concerns button::after { content: ''; flex: none; width: 12px; height: 12px; border-radius: 50%; }
+  .concerns button[aria-pressed='true'] { color: var(--ink); }
+  .concerns button[aria-pressed='true']::after { background: var(--wood); }
+  .answers { flex: 1.25 1 420px; min-width: 0; display: flex; background: var(--paper); }
+  article { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; }
+  .picture { flex: 1 1 240px; min-height: 200px; position: relative; overflow: hidden; }
+  .picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .text { flex: 1 1 240px; min-width: 0; padding: 34px 30px; min-height: 330px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 14px; }
+  h3 { font-size: 34px; hyphens: auto; }
+  .facts { font-weight: 600; }
+  @media (max-width: 720px) { .concerns, .answers { flex-basis: 100%; } }
+</style>

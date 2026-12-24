@@ -1,0 +1,83 @@
+---
+import { strings, type Lang } from '../i18n';
+import { categories, getOffers } from '../lib/catalogue';
+import PriceRow from './PriceRow.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = strings[lang].prices;
+const offers = await getOffers(lang);
+const groups = categories.map((id) => ({ id, offers: offers.filter((o) => o.category === id) }));
+/** Longer lists start folded, shorter on phones. The CSS below uses the same numbers. */
+const folded = { phone: 4, wide: 6 };
+---
+<section id="treatments" class="band">
+  <div class="head">
+    <h2 class="title">{t.title}</h2>
+    <div class="tabs" role="group" aria-label={t.group}>
+      {groups.map((group, i) => (
+        <button type="button" data-tab={group.id} aria-pressed={i === 0 ? 'true' : 'false'}>{t.categories[group.id]}</button>
+      ))}
+    </div>
+  </div>
+  {groups.map((group, i) => (
+    <div class:list={['group', { current: i === 0 }]} data-group={group.id}>
+      <h3>{t.categories[group.id]}</h3>
+      <ul id={`prices-${group.id}`}>
+        {group.offers.map((offer) => <PriceRow lang={lang} offer={offer} linked />)}
+      </ul>
+      {group.offers.length > folded.phone && (
+        <button
+          type="button" class:list={['more', { phone: group.offers.length <= folded.wide }]}
+          aria-expanded="false" aria-controls={`prices-${group.id}`}
+          data-more={t.showAll(group.offers.length)} data-fewer={t.showFewer}
+        >{t.showAll(group.offers.length)}</button>
+      )}
+    </div>
+  ))}
+</section>
+
+<script>
+  const section = document.querySelector('#treatments')!;
+  const tabs = section.querySelectorAll<HTMLButtonElement>('[data-tab]');
+  tabs.forEach((tab) =>
+    tab.addEventListener('click', () => {
+      tabs.forEach((other) => other.setAttribute('aria-pressed', String(other === tab)));
+      section.querySelectorAll<HTMLElement>('[data-group]').forEach((group) =>
+        group.classList.toggle('current', group.dataset.group === tab.dataset.tab),
+      );
+    }),
+  );
+  section.querySelectorAll<HTMLButtonElement>('.more').forEach((button) =>
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', String(open));
+      button.textContent = (open ? button.dataset.fewer : button.dataset.more) ?? '';
+    }),
+  );
+</script>
+
+<style>
+  .head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px 28px; }
+  .tabs button {
+    min-height: 46px; padding: 0; background: none; border: 0; border-bottom: 2px solid transparent;
+    font: 600 17px/1.2 var(--sans); color: var(--muted);
+  }
+  .tabs button[aria-pressed='true'] { color: var(--ink); border-color: var(--wood); }
+  .group { margin-top: 36px; }
+  .group > h3 { font-size: 34px; margin-bottom: 20px; }
+  ul { border-bottom: 1px solid var(--line); }
+  .more { margin-top: 14px; min-height: 52px; padding: 0; background: none; border: 0; font: 600 16px/1.2 var(--sans); text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Without JavaScript every group and row is simply shown. */
+  .tabs, .more { display: none; }
+  :global(.js) .tabs { display: flex; }
+  :global(.js) .more { display: block; }
+  :global(.js) .group > h3, :global(.js) .group:not(.current) { display: none; }
+  :global(.js) ul:has(+ [aria-expanded='false']) > :global(li:nth-child(n + 7)) { display: none; }
+  @media (max-width: 720px) {
+    :global(.js) ul:has(+ [aria-expanded='false']) > :global(li:nth-child(n + 5)) { display: none; }
+  }
+  @media (min-width: 721px) { :global(.js) .more.phone { display: none; } }
+</style>

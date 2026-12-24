@@ -1,0 +1,101 @@
+{
+  "order": 6,
+  "adviceChecked": false,
+  "photo": "thread",
+  "photoPosition": "45% 45%",
+  "services": [
+    "brow-threading",
+    "lash-or-brow-colour",
+    "lash-and-brow-colour"
+  ],
+  "de": {
+    "slug": "brauen-und-wimpern",
+    "title": "Brauen und Wimpern",
+    "short": "Brauen und Wimpern",
+    "photoAlt": "Augenbraue wird mit Faden geformt",
+    "lead": "Brauen, mit einem einzigen Faden geformt, und Farbe, mit der die Wimperntusche zu Hause bleiben kann.",
+    "steps": [
+      {
+        "title": "Ihre Form",
+        "text": "Sie besprechen, welche Linie zu Ihrem Gesicht passt."
+      },
+      {
+        "title": "Der Faden",
+        "text": "Ein gedrehter Baumwollfaden entfernt auch feinste Härchen samt Wurzel."
+      },
+      {
+        "title": "Farbe, wenn Sie möchten",
+        "text": "Wimpern, Brauen oder beides werden passend zu Ihrem Typ gefärbt."
+      }
+    ],
+    "goodFor": [
+      "Eine klare, natürliche Brauenlinie",
+      "Helle Wimpern und Brauen",
+      "Haut, die Wachs nicht mag"
+    ],
+    "tellBefore": [
+      "Allergien auf Haar- oder Wimpernfarbe",
+      "Augeninfektionen oder gereizte Haut",
+      "Kontaktlinsen, wenn Sie färben lassen"
+    ],
+    "aftercare": [
+      "Nach dem Färben Wimpern und Brauen am ersten Tag trocken halten",
+      "Einige Stunden kein Make-up auf der Partie"
+    ],
+    "faq": [
+      {
+        "question": "Wie lange hält die Farbe?",
+        "answer": "Etwa 4 bis 6 Wochen."
+      },
+      {
+        "question": "Ist die Fadentechnik hygienisch?",
+        "answer": "Nur der Faden berührt Ihre Haut."
+      }
+    ]
+  },
+  "en": {
+    "slug": "brows-and-lashes",
+    "title": "Brows and lashes",
+    "short": "Brows and lashes",
+    "photoAlt": "Eyebrow being shaped with thread",
+    "lead": "Brows shaped with a single thread, and colour that lets you leave the mascara at home.",
+    "steps": [
+      {
+        "title": "Your shape",
+        "text": "You agree on the line that suits your face."
+      },
+      {
+        "title": "Thread",
+        "text": "A twisted cotton thread lifts out even the finest hairs at the root."
+      },
+      {
+        "title": "Colour, if you like",
+        "text": "Lashes, brows or both are tinted to match your colouring."
+      }
+    ],
+    "goodFor": [
+      "A clear, natural brow line",
+      "Light lashes and brows",
+      "Skin that dislikes wax"
+    ],
+    "tellBefore": [
+      "Allergies to hair or lash colour",
+      "Eye infections or irritated skin",
+      "Contact lenses, for colouring"
+    ],
+    "aftercare": [
+      "Keep lashes and brows dry on the first day after colouring",
+      "Skip make-up on the area for a few hours"
+    ],
+    "faq": [
+      {
+        "question": "How long does the colour last?",
+        "answer": "About 4 to 6 weeks."
+      },
+      {
+        "question": "Is threading hygienic?",
+        "answer": "Only the thread touches your skin."
+      }
+    ]
+  }
+}

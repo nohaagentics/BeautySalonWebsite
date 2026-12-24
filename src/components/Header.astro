@@ -1,0 +1,79 @@
+---
+import { paths, strings, type Lang } from '../i18n';
+import { site } from '../data/site';
+
+interface Props { lang: Lang; alternate: string; bookHref: string }
+const { lang, alternate, bookHref } = Astro.props;
+const t = strings[lang];
+const home = paths.home[lang];
+const other: Lang = lang === 'de' ? 'en' : 'de';
+const links = [
+  { label: t.nav.treatments, href: `${home}#treatments` },
+  { label: t.nav.skin, href: `${home}#skin` },
+  { label: t.nav.vijaya, href: `${home}#vijaya` },
+  { label: t.nav.vouchers, href: `${home}#vouchers` },
+  { label: t.nav.contact, href: '#contact' },
+];
+---
+<p class="offer">{t.offer} <a href={bookHref}>{t.offerLink}</a></p>
+<header>
+  <a class="name" href={home}>{site.name}</a>
+  <nav class="wide" aria-label={t.nav.main}>
+    {links.map((link) => <a href={link.href}>{link.label}</a>)}
+    <a class="language" href={alternate} lang={other} hreflang={other}>{t.nav.otherLanguage}</a>
+  </nav>
+  <div class="side">
+    <a class="button small voucher" href={`${home}#vouchers`}>{t.nav.voucher}</a>
+    <a class="button small primary" href={bookHref}>{t.nav.book}</a>
+    <details>
+      <summary aria-label={t.nav.menu}>
+        <svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M3 9h20M3 17h20" /></svg>
+      </summary>
+      <nav aria-label={t.nav.menu}>
+        {links.map((link) => <a href={link.href}>{link.label}</a>)}
+        <a class="language" href={alternate} lang={other} hreflang={other}>{t.nav.otherLanguage}</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('header details');
+  menu?.querySelector('nav')?.addEventListener('click', () => (menu.open = false));
+  menu?.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !menu.open) return;
+    menu.open = false;
+    menu.querySelector('summary')?.focus();
+  });
+</script>
+
+<style>
+  .offer { background: var(--forest); color: #fff; text-align: center; padding: 9px 20px; font-size: 15px; }
+  .offer a { font-weight: 600; }
+  header {
+    position: sticky; top: 0; z-index: 5;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 12px var(--gutter); background: var(--paper); border-bottom: 1px solid #e2d9ca;
+  }
+  .name { font: 500 30px/1.05 var(--serif); letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; }
+  nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+  nav a:hover, nav .language { text-decoration: underline; }
+  .wide { display: flex; gap: 30px; font-size: 16px; }
+  .side { display: flex; align-items: center; gap: 10px; }
+  details { display: none; }
+  summary { display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  details nav {
+    position: absolute; left: 0; right: 0; top: 100%;
+    display: flex; flex-direction: column; padding: 4px 20px 20px;
+    background: var(--paper); border-bottom: 1px solid #e2d9ca; font-size: 19px;
+  }
+  @media (max-width: 1160px) { .wide { display: none; } details { display: block; } }
+  @media (max-width: 720px) { .voucher { display: none; } }
+  @media (max-width: 380px) {
+    header { gap: 8px; }
+    .name { font-size: 26px; }
+    .side { gap: 4px; }
+    .side .button { padding: 0 16px; }
+  }
+</style>

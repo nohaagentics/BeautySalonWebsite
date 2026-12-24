@@ -1,0 +1,13 @@
+---
+import { getTreatments } from '../../lib/catalogue';
+import Treatment from '../../views/Treatment.astro';
+
+export async function getStaticPaths() {
+  return (await getTreatments()).map((treatment) => ({
+    params: { slug: treatment.data.de.slug },
+    props: { treatment },
+  }));
+}
+const { treatment } = Astro.props;
+---
+<Treatment lang="de" treatment={treatment} />

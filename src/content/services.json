@@ -1,0 +1,420 @@
+[
+  {
+    "id": "ampule",
+    "category": "face",
+    "treatment": "ampule",
+    "minutes": 90,
+    "price": {
+      "from": 140,
+      "to": 160
+    },
+    "de": {
+      "name": "Gesichtsbehandlung mit Ampulle",
+      "text": "Inklusive Brauen zupfen."
+    },
+    "en": {
+      "name": "Facial with ampule",
+      "text": "Includes eyebrow threading."
+    }
+  },
+  {
+    "id": "radio-frequency",
+    "category": "face",
+    "treatment": "radio-frequency",
+    "minutes": 90,
+    "price": {
+      "from": 160
+    },
+    "de": {
+      "name": "Radiofrequenz, Gesicht und Hals",
+      "text": "Sanfte Wärme für Haut, die an Festigkeit verliert.",
+      "pageText": "Reinigung, Maske und Massage inklusive."
+    },
+    "en": {
+      "name": "Radio frequency, face and neck",
+      "text": "Gentle warmth for skin that is losing firmness.",
+      "pageText": "Cleansing, mask and massage included."
+    }
+  },
+  {
+    "id": "dermabrasion",
+    "category": "face",
+    "treatment": "dermabrasion",
+    "minutes": 75,
+    "price": {
+      "from": 150
+    },
+    "de": {
+      "name": "Dermabrasion Gesichtsbehandlung",
+      "text": "Löst fahle, oberflächliche Haut.",
+      "pageText": "Reinigung, Serum und Maske inklusive."
+    },
+    "en": {
+      "name": "Dermabrasion facial",
+      "text": "Smooths away dull surface skin.",
+      "pageText": "Cleansing, serum and mask included."
+    }
+  },
+  {
+    "id": "acne",
+    "category": "face",
+    "treatment": "acne",
+    "minutes": 60,
+    "price": {
+      "from": 140
+    },
+    "de": {
+      "name": "Akne-Behandlung",
+      "text": "Gründliche Pflege für unreine Haut.",
+      "pageText": "Tiefenreinigung, Serum und Maske."
+    },
+    "en": {
+      "name": "Acne treatment",
+      "text": "Thorough care for blemish-prone skin.",
+      "pageText": "Deep cleansing, serum and mask."
+    }
+  },
+  {
+    "id": "express-facial",
+    "category": "face",
+    "treatment": "ampule",
+    "minutes": 60,
+    "price": {
+      "from": 140
+    },
+    "de": {
+      "name": "Gesichtsbehandlung ohne Massage",
+      "text": "Express oder Tiefenreinigung in einer Stunde.",
+      "pageText": "Express oder Tiefenreinigung."
+    },
+    "en": {
+      "name": "Express facial or deep cleansing",
+      "text": "A complete refresh in one hour.",
+      "pageText": "Without massage."
+    }
+  },
+  {
+    "id": "eye-care",
+    "category": "face",
+    "treatment": "eyes",
+    "minutes": 30,
+    "price": {
+      "from": 30
+    },
+    "de": {
+      "name": "Augenspezialpflege",
+      "text": "Für die feine Haut um die Augen.",
+      "pageText": "Als einzelne Behandlung."
+    },
+    "en": {
+      "name": "Special eye skin care",
+      "text": "For the fine skin around the eyes.",
+      "pageText": "On its own."
+    }
+  },
+  {
+    "id": "ampule-eyes",
+    "category": "face",
+    "treatment": "ampule",
+    "minutes": 90,
+    "price": {
+      "from": 160
+    },
+    "de": {
+      "name": "Mit Ampulle und Augenspezialpflege",
+      "text": "Die ganze Behandlung plus Augenpflege.",
+      "pageName": "Mit Augenspezialpflege",
+      "pageText": "Augenmasken mit Hyaluronsäure während der Behandlung."
+    },
+    "en": {
+      "name": "Facial with ampule and eye care",
+      "text": "The full facial plus special eye skin care.",
+      "pageName": "With special eye skin care",
+      "pageText": "Hyaluronic eye masks during the facial."
+    }
+  },
+  {
+    "id": "ampule-neck",
+    "category": "face",
+    "treatment": "ampule",
+    "minutes": 90,
+    "price": {
+      "from": 150
+    },
+    "de": {
+      "name": "Mit Ampulle, Hals und Décolleté",
+      "text": "Die ganze Behandlung, erweitert um Hals und Décolleté.",
+      "pageName": "Mit Hals und Décolleté"
+    },
+    "en": {
+      "name": "Facial with ampule, neck and décolleté",
+      "text": "The full facial, extended to neck and décolleté.",
+      "pageName": "With neck and décolleté",
+      "pageText": "The full facial, extended downwards."
+    }
+  },
+  {
+    "id": "neck",
+    "category": "face",
+    "treatment": "ampule",
+    "minutes": 30,
+    "price": {
+      "from": 50
+    },
+    "de": {
+      "name": "Hals und Décolleté",
+      "text": "Einzeln oder vor einem besonderen Anlass.",
+      "pageName": "Nur Hals und Décolleté",
+      "pageText": "Eine eigene Behandlung."
+    },
+    "en": {
+      "name": "Neck and décolleté",
+      "text": "A treatment of its own, or before an occasion.",
+      "pageName": "Neck and décolleté only",
+      "pageText": "A treatment of its own."
+    }
+  },
+  {
+    "id": "brow-threading",
+    "category": "brows",
+    "treatment": "brows",
+    "minutes": null,
+    "price": {
+      "from": 20
+    },
+    "de": {
+      "name": "Brauen zupfen und formen",
+      "text": "Eine klare Linie mit Fadentechnik."
+    },
+    "en": {
+      "name": "Eyebrow threading and shaping",
+      "text": "A clean line, shaped with thread."
+    }
+  },
+  {
+    "id": "lash-or-brow-colour",
+    "category": "brows",
+    "treatment": "brows",
+    "minutes": null,
+    "price": {
+      "from": 25
+    },
+    "de": {
+      "name": "Wimpern oder Brauen färben",
+      "text": "Das eine oder das andere."
+    },
+    "en": {
+      "name": "Eyelash or eyebrow colouring",
+      "text": "One or the other."
+    }
+  },
+  {
+    "id": "lash-and-brow-colour",
+    "category": "brows",
+    "treatment": "brows",
+    "minutes": null,
+    "price": {
+      "from": 50
+    },
+    "de": {
+      "name": "Wimpern und Brauen färben",
+      "text": "Beides zusammen. CHF 30 während einer Gesichtsbehandlung."
+    },
+    "en": {
+      "name": "Eyelash and eyebrow colouring",
+      "text": "Both together. CHF 30 during a facial."
+    }
+  },
+  {
+    "id": "half-legs",
+    "category": "hair",
+    "treatment": "hair-removal",
+    "minutes": 30,
+    "price": {
+      "from": 50
+    },
+    "de": {
+      "name": "Halbe Beine",
+      "text": "Mit Warmwachs."
+    },
+    "en": {
+      "name": "Half legs",
+      "text": "Waxing."
+    }
+  },
+  {
+    "id": "whole-legs",
+    "category": "hair",
+    "treatment": "hair-removal",
+    "minutes": null,
+    "price": {
+      "from": 80,
+      "to": 100
+    },
+    "de": {
+      "name": "Ganze Beine",
+      "text": "Mit Warmwachs."
+    },
+    "en": {
+      "name": "Whole legs",
+      "text": "Waxing."
+    }
+  },
+  {
+    "id": "half-legs-bikini-armpits",
+    "category": "hair",
+    "treatment": "hair-removal",
+    "minutes": 30,
+    "price": {
+      "from": 100,
+      "to": 120
+    },
+    "de": {
+      "name": "Halbe Beine, Bikini und Achseln",
+      "text": "Mit Warmwachs."
+    },
+    "en": {
+      "name": "Half legs, bikini and armpits",
+      "text": "Waxing."
+    }
+  },
+  {
+    "id": "brazilian",
+    "category": "hair",
+    "treatment": "hair-removal",
+    "minutes": null,
+    "price": {
+      "from": 50,
+      "to": 70
+    },
+    "de": {
+      "name": "Brazilian",
+      "text": "Für Frauen, auch während der Schwangerschaft."
+    },
+    "en": {
+      "name": "Brazilian",
+      "text": "For women, also during pregnancy."
+    }
+  },
+  {
+    "id": "facial-hair",
+    "category": "hair",
+    "treatment": "hair-removal",
+    "minutes": null,
+    "price": {
+      "from": 50,
+      "to": 60
+    },
+    "de": {
+      "name": "Gesichtshaare",
+      "text": "Mit Wachs oder Faden."
+    },
+    "en": {
+      "name": "Facial hair",
+      "text": "Waxing or threading."
+    }
+  },
+  {
+    "id": "upper-lip",
+    "category": "hair",
+    "treatment": "hair-removal",
+    "minutes": null,
+    "price": {
+      "from": 15
+    },
+    "de": {
+      "name": "Oberlippe",
+      "text": "Mit Wachs oder Faden."
+    },
+    "en": {
+      "name": "Upper lip",
+      "text": "Waxing or threading."
+    }
+  },
+  {
+    "id": "whole-legs-bikini",
+    "category": "hair",
+    "treatment": "hair-removal",
+    "minutes": null,
+    "price": {
+      "from": 100,
+      "to": 120
+    },
+    "de": {
+      "name": "Ganze Beine und Bikini",
+      "text": "Mit Warmwachs."
+    },
+    "en": {
+      "name": "Whole legs and bikini",
+      "text": "Waxing."
+    }
+  },
+  {
+    "id": "armpits",
+    "category": "hair",
+    "treatment": "hair-removal",
+    "minutes": null,
+    "price": {
+      "from": 25
+    },
+    "de": {
+      "name": "Achseln",
+      "text": "Mit Warmwachs."
+    },
+    "en": {
+      "name": "Armpits",
+      "text": "Waxing."
+    }
+  },
+  {
+    "id": "half-arms",
+    "category": "hair",
+    "treatment": "hair-removal",
+    "minutes": 30,
+    "price": {
+      "from": 40
+    },
+    "de": {
+      "name": "Halbe Arme",
+      "text": "Mit Warmwachs."
+    },
+    "en": {
+      "name": "Half arms",
+      "text": "Waxing."
+    }
+  },
+  {
+    "id": "whole-arms",
+    "category": "hair",
+    "treatment": "hair-removal",
+    "minutes": null,
+    "price": {
+      "from": 60
+    },
+    "de": {
+      "name": "Ganze Arme",
+      "text": "Mit Warmwachs."
+    },
+    "en": {
+      "name": "Whole arms",
+      "text": "Waxing."
+    }
+  },
+  {
+    "id": "back",
+    "category": "hair",
+    "treatment": "hair-removal",
+    "minutes": null,
+    "price": {
+      "from": 70
+    },
+    "de": {
+      "name": "Rücken",
+      "text": "Mit Warmwachs."
+    },
+    "en": {
+      "name": "Back wax",
+      "text": "Waxing."
+    }
+  }
+]

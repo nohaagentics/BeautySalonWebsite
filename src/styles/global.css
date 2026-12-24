@@ -1,0 +1,79 @@
+:root {
+  --paper: #f8f5ef;
+  --sand: #ebe4d8;
+  --forest: #2f4238;
+  --ink: #2b2620;
+  --muted: #625a4e;
+  --line: #cdc2b0;
+  --wood: #8a5d33;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: Figtree, system-ui, sans-serif;
+  --gutter: clamp(20px, 5.5vw, 80px);
+  --band: clamp(42px, 8vw, 120px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--sans); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0; }
+h1, h2, h3 { font: 500 1em/1.05 var(--serif); letter-spacing: -0.01em; text-wrap: pretty; }
+p { text-wrap: pretty; }
+ul, ol { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+a:hover { text-decoration: underline; }
+button, input, select { font: inherit; color: inherit; border-radius: 0; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--wood); outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 12px; top: -80px; z-index: 10; background: var(--paper); padding: 12px 20px; }
+.skip:focus { top: 12px; }
+
+.band { padding: var(--band) var(--gutter); }
+.sand { background: var(--sand); }
+.title { font-size: clamp(38px, 4.2vw, 60px); }
+.muted { color: var(--muted); }
+.lead { font-size: 19px; }
+.link { color: var(--forest); font-weight: 600; display: inline-flex; min-height: 44px; align-items: center; }
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 0 28px; border: 1px solid var(--ink);
+  background: transparent; color: var(--ink);
+  font: 600 16px/1.2 var(--sans); text-align: center; text-decoration: none; cursor: pointer;
+}
+.button.primary { background: var(--forest); border-color: var(--forest); color: #fff; }
+.button.small { min-height: 46px; padding: 0 24px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* A photo resting on the larch wall */
+.wood { position: relative; }
+.wood > .wall { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.wood > .photo { position: absolute; object-fit: cover; }
+.photo { filter: saturate(0.88) sepia(0.08); }
+
+/* Text heading beside a wide column */
+.split { display: flex; flex-wrap: wrap; gap: 32px 72px; }
+.split > :first-child { flex: 1 1 280px; }
+.split > :last-child { flex: 2 1 480px; min-width: 0; }
+
+/* Choices drawn as chips: day, time, amount */
+.chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; }
+.chip { position: relative; display: flex; }
+.chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.chip span {
+  flex: 1; display: flex; align-items: center; justify-content: center; text-align: center;
+  min-height: 50px; padding: 4px 8px; border: 1px solid var(--line);
+  font: 600 16px/1.35 var(--sans); white-space: pre-line;
+}
+.chip input:checked + span { background: var(--forest); border-color: var(--forest); color: #fff; }
+.chip input:focus-visible + span { outline: 3px solid var(--wood); outline-offset: 3px; }
+
+@media (max-width: 720px) {
+  .split > :last-child { flex-basis: 100%; }
+  .actions .button { flex: 1 1 auto; padding-inline: 12px; }
+}

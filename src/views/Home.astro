@@ -1,0 +1,112 @@
+---
+import { Image } from 'astro:assets';
+import wall from '../assets/photos/wall.jpg';
+import Booking from '../components/Booking.astro';
+import PriceList from '../components/PriceList.astro';
+import SkinPicker from '../components/SkinPicker.astro';
+import Stars from '../components/Stars.astro';
+import Voucher from '../components/Voucher.astro';
+import { site } from '../data/site';
+import { paths, strings, type Lang } from '../i18n';
+import Page from '../layouts/Page.astro';
+import { photos } from '../lib/photos';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = strings[lang];
+---
+<Page lang={lang} title={t.home.title} description={t.home.description} alternates={paths.home}>
+  <section class="hero">
+    <div class="intro">
+      <h1>{t.hero.title}</h1>
+      <p class="lead">{t.hero.lead}</p>
+      <div class="actions">
+        <a class="button primary" href="#book">{t.hero.book}</a>
+        <a class="button" href="#vouchers">{t.hero.voucher}</a>
+      </div>
+      <p class="rating"><Stars label={t.reviews.stars} /><span>{t.reviews.summary}</span></p>
+    </div>
+    <div class="wood">
+      <Image class="wall" src={wall} alt="" widths={[700, 1400]} sizes="(max-width: 720px) 100vw, 54vw" loading="eager" />
+      <Image class="photo" src={photos.clay} alt={t.hero.alt} widths={[590, 1180]} sizes="(max-width: 720px) 86vw, 43vw" loading="eager" fetchpriority="high" />
+    </div>
+  </section>
+
+  <section class="band reviews">
+    <div class="score">
+      <p class="number">{t.reviews.rating}</p>
+      <Stars label={t.reviews.stars} />
+      <p>{t.reviews.count}</p>
+      <a class="link" href={site.mapsUrl}>{t.reviews.link}</a>
+    </div>
+    <ul>
+      {[1, 2, 3].map((n) => (
+        <li>
+          <p class="quote">{t.reviews.placeholder(n)}</p>
+          <p class="muted">{t.reviews.name}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <SkinPicker lang={lang} />
+  <PriceList lang={lang} />
+
+  <section id="vijaya">
+    <div class="portrait"><p>{t.vijaya.portrait}</p></div>
+    <div class="about">
+      <h2 class="title">{t.vijaya.title}</h2>
+      <p class="lead">{t.vijaya.text}</p>
+      <p class="words">{t.vijaya.words}</p>
+      <p>{t.vijaya.training}</p>
+    </div>
+  </section>
+
+  <section class="band visits">
+    <h2 class="title">{t.visits.title}</h2>
+    <ol>
+      {t.visits.items.map((visit) => (
+        <li><h3>{visit.title}</h3><p>{visit.text}</p></li>
+      ))}
+    </ol>
+  </section>
+
+  <Voucher lang={lang} />
+  <Booking lang={lang} selected="ampule" />
+</Page>
+
+<style>
+  .hero { display: flex; flex-wrap: wrap; align-items: stretch; }
+  .intro { flex: 1 1 340px; min-width: 0; padding: clamp(40px, 6vw, 96px) var(--gutter); display: flex; flex-direction: column; justify-content: center; gap: 26px; }
+  h1 { font-size: clamp(46px, 5.1vw, 78px); line-height: 1; }
+  .intro .lead { max-width: 430px; }
+  .rating { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .hero .wood { flex: 1.15 1 340px; min-width: 0; height: clamp(340px, 50vw, 740px); }
+  .hero .photo { left: -56px; bottom: 0; width: 80%; height: 78%; object-position: 38% 40%; }
+
+  .reviews { display: flex; flex-wrap: wrap; gap: 36px 72px; align-items: flex-start; }
+  .score { flex: 1 1 260px; }
+  .number { font: 500 96px/0.8 var(--serif); letter-spacing: -0.01em; font-variant-numeric: lining-nums; margin-bottom: 20px; }
+  .reviews ul { flex: 3 1 520px; min-width: 0; display: flex; flex-wrap: wrap; gap: 28px 36px; }
+  .reviews li { flex: 1 1 240px; min-width: 0; border-top: 1px solid var(--line); padding-top: 20px; }
+  .quote { font: 500 25px/1.25 var(--serif); color: var(--muted); margin-bottom: 12px; }
+
+  #vijaya { display: flex; flex-wrap: wrap; background: var(--forest); color: #fff; }
+  .portrait { flex: 1 1 340px; min-width: 0; height: clamp(310px, 46vw, 660px); padding: 20px; display: flex; align-items: center; justify-content: center; text-align: center; background: #cbb08f; color: var(--ink); }
+  .about { flex: 1.2 1 340px; min-width: 0; padding: clamp(52px, 6vw, 96px) var(--gutter); display: flex; flex-direction: column; justify-content: center; gap: 24px; color: #e3e8e4; }
+  .about .title, .about .lead { color: #fff; max-width: 520px; }
+  .words { font: 500 28px/1.3 var(--serif); max-width: 540px; color: #e9dcc6; }
+
+  .visits ol { position: relative; display: flex; flex-wrap: wrap; gap: 36px 56px; margin-top: 48px; }
+  .visits ol::before { content: ''; position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: var(--wood); }
+  .visits li { flex: 1 1 240px; min-width: 0; position: relative; }
+  .visits li::before { content: ''; display: block; width: 14px; height: 14px; border-radius: 50%; background: var(--wood); outline: 6px solid var(--paper); margin-bottom: 22px; }
+  .visits h3 { font-size: 30px; margin-bottom: 8px; }
+  .visits p { max-width: 320px; }
+
+  @media (max-width: 720px) {
+    .hero .photo { left: 0; width: 86%; }
+    .reviews ul { flex-basis: 100%; }
+    .visits ol::before { display: none; }
+  }
+</style>

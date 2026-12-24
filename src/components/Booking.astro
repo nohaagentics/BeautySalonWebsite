@@ -1,0 +1,103 @@
+---
+import { site } from '../data/site';
+import { strings, type Lang } from '../i18n';
+import { categories, getOffers, type Offer } from '../lib/catalogue';
+
+/**
+ * A booking request sent through the visitor's own WhatsApp or email.
+ * When the studio has a booking system, replace this component with it: the rest
+ * of the site only links to #book and names a service in data-book.
+ */
+interface Props { lang: Lang; selected: string }
+const { lang, selected } = Astro.props;
+const offers = await getOffers(lang);
+const t = strings[lang].booking;
+const prices = strings[lang].prices;
+const groups = categories.map((id) => ({ id, offers: offers.filter((o) => o.category === id) }));
+const current = offers.find((o) => o.id === selected) ?? offers[0];
+const details = (offer: Offer) => [offer.duration, offer.price].filter(Boolean).join(', ');
+const messages = {
+  locale: strings[lang].locale,
+  otherDay: t.otherDay, closed: t.closed, missingDay: t.missingDay, missingName: t.missingName,
+  openedWhatsapp: t.openedWhatsapp, openedEmail: t.openedEmail,
+  subject: t.subject, message: t.message, messageFirstVisit: t.messageFirstVisit,
+};
+export type BookingMessages = typeof messages;
+---
+<section id="book" class="band sand">
+  <noscript>
+    <h2 class="title">{t.title}</h2>
+    <p>{t.noScript} <a href={`https://wa.me/${site.phone.slice(1)}`}>WhatsApp</a>, <a href={`mailto:${site.email}`}>{site.email}</a>, <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a></p>
+  </noscript>
+  <form novalidate data-messages={JSON.stringify(messages)}>
+    <div class="choice">
+      <h2 class="title">{t.title}</h2>
+      <p class="intro">{t.text}</p>
+      <div class="service">
+        <label for="service">{t.treatment}</label>
+        <select id="service" name="service">
+          {groups.map((group) => (
+            <optgroup label={prices.categories[group.id]}>
+              {group.offers.map((offer) => (
+                <option value={offer.id} data-details={details(offer)} selected={offer.id === current.id}>{offer.name}</option>
+              ))}
+            </optgroup>
+          ))}
+        </select>
+        <p data-details>{details(current)}</p>
+      </div>
+    </div>
+    <div class="when">
+      <fieldset>
+        <legend>{t.day}</legend>
+        <div class="chips" data-days></div>
+        <label class="date" hidden>{t.pickDay}<input type="date" name="date" aria-describedby="book-status" /></label>
+      </fieldset>
+      <fieldset>
+        <legend>{t.time}</legend>
+        <div class="chips" data-times></div>
+      </fieldset>
+      <label class="field">{t.name}<input type="text" name="name" autocomplete="name" required aria-describedby="book-status" /></label>
+      <label class="check"><input type="checkbox" name="first" />{t.firstVisit}</label>
+      <div class="actions">
+        <button class="button primary" type="submit" value="whatsapp">{t.whatsapp}</button>
+        <button class="button" type="submit" value="email">{t.email}</button>
+      </div>
+      <div id="book-status" role="status"></div>
+      <p class="fallback" hidden>{t.fallback} <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a></p>
+    </div>
+  </form>
+</section>
+
+<script>
+  import '../scripts/booking';
+</script>
+
+<style>
+  form { display: flex; flex-wrap: wrap; gap: 40px 72px; }
+  :global(html:not(.js)) form { display: none; }
+  .choice { flex: 1 1 320px; min-width: 0; }
+  .intro { margin-top: 16px; max-width: 400px; }
+  .service { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 20px; }
+  .service label { display: block; color: var(--muted); }
+  select {
+    width: 100%; min-height: 56px; padding: 6px 28px 6px 0; margin-bottom: 8px; appearance: none; text-overflow: ellipsis;
+    border: 0; border-bottom: 1px solid var(--ink); cursor: pointer;
+    font: 500 clamp(22px, 2.2vw, 30px)/1.2 var(--serif);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' fill='none' stroke='%232b2620' stroke-width='1.6'%3E%3Cpath d='M1 1l7 7 7-7'/%3E%3C/svg%3E") no-repeat right 6px center;
+  }
+  select option, select optgroup { font: 400 16px/1.4 var(--sans); }
+  .when { flex: 1.5 1 460px; min-width: 0; padding: clamp(22px, 3vw, 44px); background: var(--paper); display: flex; flex-direction: column; gap: 26px; }
+  legend { font: 500 28px/1.05 var(--serif); letter-spacing: -0.01em; padding: 0; margin-bottom: 14px; }
+  [data-days] :global(.chip span) { min-height: 68px; }
+  .date, .field { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
+  .date { margin-top: 14px; }
+  .date input, .field input { min-height: 52px; padding: 0 14px; border: 1px solid var(--muted); background: #fff; font-weight: 400; }
+  .date input { max-width: 240px; }
+  .check { display: flex; align-items: center; gap: 12px; min-height: 44px; margin: -14px 0; cursor: pointer; }
+  .check input { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--forest); }
+  .actions .button { flex: 1 1 200px; }
+  #book-status:empty { display: none; }
+  #book-status { font-weight: 600; }
+  @media (max-width: 720px) { .when { flex-basis: 100%; } }
+</style>

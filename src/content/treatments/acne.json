@@ -1,0 +1,107 @@
+{
+  "order": 4,
+  "adviceChecked": false,
+  "photo": "facial",
+  "photoPosition": "30% 50%",
+  "services": [
+    "acne"
+  ],
+  "de": {
+    "slug": "akne-behandlung",
+    "title": "Akne-Behandlung",
+    "short": "Akne-Behandlung",
+    "photoAlt": "Kundin bei einer Gesichtsbehandlung",
+    "lead": "Gründliche Tiefenreinigung und ruhige Pflege für Haut, die zu Unreinheiten neigt.",
+    "steps": [
+      {
+        "title": "Hautanalyse",
+        "text": "Vijaya schaut Ihre Haut an und fragt nach Ihrer täglichen Pflege."
+      },
+      {
+        "title": "Tiefenreinigung",
+        "text": "Mitesser und verstopfte Poren werden sorgfältig gereinigt."
+      },
+      {
+        "title": "Serum",
+        "text": "Produkte für unreine Haut werden aufgetragen."
+      },
+      {
+        "title": "Maske",
+        "text": "Eine Gesichtsmaske rundet die Behandlung ab."
+      }
+    ],
+    "goodFor": [
+      "Mitesser und verstopfte Poren",
+      "Fettige, unreine Haut",
+      "Jugendliche und Erwachsene"
+    ],
+    "tellBefore": [
+      "Akne-Medikamente oder Cremes",
+      "Behandlung bei einer Hautärztin oder einem Hautarzt",
+      "Allergien auf Pflegeprodukte"
+    ],
+    "aftercare": [
+      "Frisch behandelte Haut nicht berühren",
+      "Leichte Pflege verwenden, die die Poren nicht verstopft"
+    ],
+    "faq": [
+      {
+        "question": "Ersetzt das den Arztbesuch?",
+        "answer": "Nein, es ist eine kosmetische Pflege. Bei starker oder schmerzhafter Akne gehen Sie bitte in eine Hautarztpraxis."
+      },
+      {
+        "question": "Ist meine Haut danach gerötet?",
+        "answer": "Etwas Rötung ist nach einer Tiefenreinigung normal und klingt meist rasch ab."
+      }
+    ]
+  },
+  "en": {
+    "slug": "acne-treatment",
+    "title": "Acne treatment",
+    "short": "Acne treatment",
+    "photoAlt": "Client during a facial treatment",
+    "lead": "A thorough deep cleanse and calm care for blemish-prone skin.",
+    "steps": [
+      {
+        "title": "Skin check",
+        "text": "Vijaya looks at your skin and asks about your daily care."
+      },
+      {
+        "title": "Deep cleansing",
+        "text": "Blackheads and blocked pores are cleansed with care."
+      },
+      {
+        "title": "Serum",
+        "text": "Products for blemish-prone skin go on."
+      },
+      {
+        "title": "Mask",
+        "text": "A face mask rounds off the treatment."
+      }
+    ],
+    "goodFor": [
+      "Blackheads and blocked pores",
+      "Oily, blemish-prone skin",
+      "Teenagers and adults"
+    ],
+    "tellBefore": [
+      "Acne medication or creams",
+      "Treatment by a skin doctor",
+      "Allergies to care products"
+    ],
+    "aftercare": [
+      "Keep your hands off freshly treated skin",
+      "Use light care that does not block pores"
+    ],
+    "faq": [
+      {
+        "question": "Can this replace a doctor?",
+        "answer": "No. This is cosmetic care. If your acne is severe or painful, please see a skin doctor."
+      },
+      {
+        "question": "Will my skin be red afterwards?",
+        "answer": "Some redness is normal after a deep cleanse and usually fades quickly."
+      }
+    ]
+  }
+}

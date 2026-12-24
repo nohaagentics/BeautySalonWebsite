@@ -1,0 +1,109 @@
+{
+  "order": 2,
+  "adviceChecked": false,
+  "photo": "rf",
+  "photoPosition": "50% 40%",
+  "services": [
+    "radio-frequency"
+  ],
+  "de": {
+    "slug": "radiofrequenz",
+    "title": "Radio\u00adfrequenz für Gesicht und Hals",
+    "short": "Radiofrequenz",
+    "photoAlt": "Kundin bei einer Radiofrequenz-Behandlung",
+    "lead": "Sanfte Wärme, Kühlgel und Massage für Haut, die an Festigkeit verliert. Ohne Nadeln und ohne Ausfallzeit.",
+    "steps": [
+      {
+        "title": "Tiefenreinigung",
+        "text": "Ihre Haut wird gereinigt und mit AHA sanft gepeelt."
+      },
+      {
+        "title": "Wärme",
+        "text": "Das Handstück gleitet über Kühlgel und erwärmt die Haut an Gesicht und Hals."
+      },
+      {
+        "title": "Serum und Maske",
+        "text": "Serum und Creme werden aufgetragen, danach folgt eine Maske."
+      },
+      {
+        "title": "Massage",
+        "text": "Zum Abschluss gibt es eine Gesichtsmassage."
+      }
+    ],
+    "goodFor": [
+      "Haut, die weniger straff wirkt",
+      "Feine Linien an Gesicht und Hals",
+      "Kundinnen und Kunden ab Mitte 30"
+    ],
+    "tellBefore": [
+      "Schwangerschaft",
+      "Herzschrittmacher oder andere Implantate",
+      "Krebserkrankung, heute oder früher",
+      "Blutverdünner oder eine Infektion"
+    ],
+    "aftercare": [
+      "Kurzzeitig sind leichte Wärme oder Rötung möglich",
+      "Viel trinken und Sonnenschutz tragen"
+    ],
+    "faq": [
+      {
+        "question": "Tut es weh?",
+        "answer": "Sie spüren eine gleichmässige Wärme. Sagen Sie Vijaya sofort, wenn es zu warm wird."
+      },
+      {
+        "question": "Wer führt die Behandlung durch?",
+        "answer": "[Vijayas Sachkundenachweis für Radiofrequenz, sobald bestätigt]"
+      }
+    ]
+  },
+  "en": {
+    "slug": "radio-frequency",
+    "title": "Radio frequency, face and neck",
+    "short": "Radio frequency",
+    "photoAlt": "Client during a radio frequency treatment",
+    "lead": "Gentle warmth, cooling gel and massage for skin that is losing its firmness. No needles and no downtime.",
+    "steps": [
+      {
+        "title": "Deep cleansing",
+        "text": "Your skin is cleansed and gently peeled with AHA."
+      },
+      {
+        "title": "Warmth",
+        "text": "The hand piece glides over cooling gel and warms the skin of your face and neck."
+      },
+      {
+        "title": "Serum and mask",
+        "text": "Serum and cream go on, followed by a mask."
+      },
+      {
+        "title": "Massage",
+        "text": "The treatment ends with a facial massage."
+      }
+    ],
+    "goodFor": [
+      "Skin that feels less firm",
+      "Fine lines on face and neck",
+      "Clients from their mid-30s"
+    ],
+    "tellBefore": [
+      "Pregnancy",
+      "A pacemaker or other implant",
+      "Cancer, now or in the past",
+      "Blood thinners or an infection"
+    ],
+    "aftercare": [
+      "Slight warmth or redness can show for a short time",
+      "Drink plenty and use sun protection"
+    ],
+    "faq": [
+      {
+        "question": "Does it hurt?",
+        "answer": "You feel a steady warmth. Tell Vijaya at once if it gets too warm."
+      },
+      {
+        "question": "Who carries it out?",
+        "answer": "[Vijaya’s radio frequency certificate, once confirmed]"
+      }
+    ]
+  }
+}

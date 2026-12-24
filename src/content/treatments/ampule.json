@@ -1,0 +1,111 @@
+{
+  "order": 1,
+  "adviceChecked": false,
+  "photo": "facial",
+  "photoPosition": "50% 50%",
+  "services": [
+    "ampule",
+    "ampule-eyes",
+    "ampule-neck",
+    "express-facial",
+    "neck"
+  ],
+  "de": {
+    "slug": "gesichtsbehandlung-mit-ampulle",
+    "title": "Gesichts\u00adbehandlung mit Ampulle",
+    "short": "Gesichtsbehandlung mit Ampulle",
+    "photoAlt": "Kundin bei einer Gesichtsmassage",
+    "lead": "Fruchtsäuren und eine konzentrierte Ampulle für feiner wirkende Poren und einen klaren, frischen Teint.",
+    "steps": [
+      {
+        "title": "Ein Blick auf Ihre Haut",
+        "text": "Vijaya schaut, wie es Ihrer Haut heute geht, und wählt die passende Ampulle."
+      },
+      {
+        "title": "Reinigung und Fruchtsäure",
+        "text": "Ihre Haut wird gereinigt, danach werden Fruchtsäuren von Hand eingearbeitet."
+      },
+      {
+        "title": "Die Ampulle",
+        "text": "Das Konzentrat kommt auf die Haut, wenn sie besonders aufnahmefähig ist."
+      },
+      {
+        "title": "Massage und Abschluss",
+        "text": "Eine ruhige Gesichtsmassage, dann die Pflege für den Tag."
+      }
+    ],
+    "goodFor": [
+      "Fahle oder müde wirkende Haut",
+      "Sichtbare Poren",
+      "Erste feine Linien"
+    ],
+    "tellBefore": [
+      "Allergien oder sehr empfindliche Haut",
+      "Ein kürzliches Peeling oder starker Sonnenbrand",
+      "Hautmedikamente, die Sie anwenden"
+    ],
+    "aftercare": [
+      "In den nächsten Tagen Sonnenschutz tragen",
+      "Einige Tage auf andere Peelings verzichten"
+    ],
+    "faq": [
+      {
+        "question": "Wie oft soll ich kommen?",
+        "answer": "Die Wirkung baut sich mit regelmässigen Behandlungen auf. Nach dem ersten Besuch schlägt Vijaya einen Rhythmus vor."
+      },
+      {
+        "question": "Welche Variante passt zu mir?",
+        "answer": "Beginnen Sie mit der Gesichtsbehandlung mit Ampulle. Augen oder Hals können Sie vor Ort ergänzen, wenn die Zeit reicht."
+      }
+    ]
+  },
+  "en": {
+    "slug": "facial-with-ampule",
+    "title": "Facial with ampule",
+    "short": "Facial with ampule",
+    "photoAlt": "Client during a facial massage",
+    "lead": "Fruit acids and a concentrated ampule for finer-looking pores and a clear, fresh complexion.",
+    "steps": [
+      {
+        "title": "A look at your skin",
+        "text": "Vijaya checks how your skin is today and picks the ampule to match."
+      },
+      {
+        "title": "Cleansing and fruit acid",
+        "text": "Your skin is cleansed, then fruit acids are worked in by hand."
+      },
+      {
+        "title": "The ampule",
+        "text": "The concentrate goes on while your skin is ready to absorb it."
+      },
+      {
+        "title": "Massage and finish",
+        "text": "A calm facial massage, then care for the day."
+      }
+    ],
+    "goodFor": [
+      "Dull or tired-looking skin",
+      "Visible pores",
+      "First fine lines"
+    ],
+    "tellBefore": [
+      "Allergies or very reactive skin",
+      "A recent peel or strong sunburn",
+      "Skin medication you are using"
+    ],
+    "aftercare": [
+      "Use sun protection for the next days",
+      "Skip other peels for a few days"
+    ],
+    "faq": [
+      {
+        "question": "How often should I come?",
+        "answer": "The effect builds with regular treatments. Vijaya suggests a rhythm after your first visit."
+      },
+      {
+        "question": "Which version should I choose?",
+        "answer": "Start with the facial with ampule. You can add eyes or neck on the day if there is time."
+      }
+    ]
+  }
+}

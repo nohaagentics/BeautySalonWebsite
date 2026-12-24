@@ -1,0 +1,15 @@
+---
+import { paths, strings } from '../i18n';
+import Legal from '../views/Legal.astro';
+
+const { de, en } = strings;
+---
+<Legal lang="de" title={de.notFound.title} description={de.notFound.text} alternates={paths.home}>
+  <p>{de.notFound.text}</p>
+  <p><a class="link" href={paths.home.de}>{de.notFound.link}</a></p>
+  <div lang="en">
+    <h2>{en.notFound.title}</h2>
+    <p>{en.notFound.text}</p>
+    <p><a class="link" href={paths.home.en}>{en.notFound.link}</a></p>
+  </div>
+</Legal>

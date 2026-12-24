@@ -1,0 +1,100 @@
+{
+  "order": 5,
+  "adviceChecked": false,
+  "photo": "eyes",
+  "photoPosition": "70% 40%",
+  "services": [
+    "eye-care",
+    "ampule-eyes"
+  ],
+  "de": {
+    "slug": "augenspezialpflege",
+    "title": "Augen\u00adspezial\u00adpflege",
+    "short": "Augenspezialpflege",
+    "photoAlt": "Kundin mit goldenen Augenpads",
+    "lead": "Eine halbe Stunde Ruhe und Feuchtigkeit für die dünne Haut um Ihre Augen.",
+    "steps": [
+      {
+        "title": "Sanfte Reinigung",
+        "text": "Das Augen-Make-up wird entfernt und die Haut vorbereitet."
+      },
+      {
+        "title": "Augenmasken",
+        "text": "Mit Hyaluronsäure getränkte Masken ruhen unter Ihren Augen."
+      },
+      {
+        "title": "Abschluss",
+        "text": "Eine leichte Augenpflege, und Sie sind bereit für den Tag."
+      }
+    ],
+    "goodFor": [
+      "Trockene Haut um die Augen",
+      "Müde wirkende Augen",
+      "Feine Mimikfalten"
+    ],
+    "tellBefore": [
+      "Augeninfektionen oder eine kürzliche Augenoperation",
+      "Wimpernverlängerungen",
+      "Allergien auf Pflegeprodukte"
+    ],
+    "aftercare": [
+      "An diesem Tag wenig Augen-Make-up verwenden",
+      "Die Partie gut mit Feuchtigkeit versorgen"
+    ],
+    "faq": [
+      {
+        "question": "Kann ich sie mit einer Gesichtsbehandlung verbinden?",
+        "answer": "Ja. Sie ist einzeln oder zusammen mit der Gesichtsbehandlung mit Ampulle möglich."
+      },
+      {
+        "question": "Kann ich Kontaktlinsen tragen?",
+        "answer": "Bringen Sie bitte Ihren Linsenbehälter mit, damit Sie sie herausnehmen können."
+      }
+    ]
+  },
+  "en": {
+    "slug": "eye-skin-care",
+    "title": "Special eye skin care",
+    "short": "Eye skin care",
+    "photoAlt": "Client resting with gold eye patches",
+    "lead": "Half an hour of rest and moisture for the thin skin around your eyes.",
+    "steps": [
+      {
+        "title": "Gentle cleansing",
+        "text": "Eye make-up comes off and the skin is prepared."
+      },
+      {
+        "title": "Eye masks",
+        "text": "Masks soaked in hyaluronic acid rest under your eyes."
+      },
+      {
+        "title": "Finish",
+        "text": "Light eye care, and you are ready for the day."
+      }
+    ],
+    "goodFor": [
+      "Dry skin around the eyes",
+      "Tired-looking eyes",
+      "Fine expression lines"
+    ],
+    "tellBefore": [
+      "Eye infections or recent eye surgery",
+      "Lash extensions",
+      "Allergies to care products"
+    ],
+    "aftercare": [
+      "Go easy on eye make-up that day",
+      "Keep the area moisturised"
+    ],
+    "faq": [
+      {
+        "question": "Can I combine it with a facial?",
+        "answer": "Yes. It works on its own or as part of the facial with ampule."
+      },
+      {
+        "question": "Can I wear contact lenses?",
+        "answer": "Please bring your lens case so you can take them out."
+      }
+    ]
+  }
+}

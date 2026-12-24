@@ -1,0 +1,52 @@
+---
+import { hours, site } from '../data/site';
+import { paths, strings, type Lang } from '../i18n';
+
+interface Props { lang: Lang; draftNote?: string }
+const { lang, draftNote } = Astro.props;
+const t = strings[lang].footer;
+---
+<footer id="contact">
+  <div class="columns">
+    <div class="studio">
+      <p class="name">{site.name}</p>
+      <p>{site.street}, {site.postcode} {site.town}<br />{t.walk}</p>
+      <a class="link" href={site.mapsUrl}>{t.way}</a>
+    </div>
+    <div>
+      <h2>{t.hours}</h2>
+      <p>
+        {t.weekdays}, {hours.weekday.opens} {t.until} {hours.weekday.closes}<br />
+        {t.saturday}, {hours.saturday.opens} {t.until} {hours.saturday.closes}<br />
+        {t.otherTimes}
+      </p>
+    </div>
+    <div class="ask">
+      <h2>{t.ask}</h2>
+      <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a>
+      <a href={`https://wa.me/${site.phone.slice(1)}`}>{t.whatsapp}</a>
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+    </div>
+  </div>
+  <div class="end">
+    <p class="legal">
+      <a href={paths.legalNotice[lang]}>{t.legalNotice}</a>
+      <a href={paths.privacy[lang]}>{t.privacy}</a>
+    </p>
+    {!site.launched && <p>{draftNote} {t.draft}</p>}
+  </div>
+</footer>
+
+<style>
+  footer { padding: clamp(56px, 6vw, 96px) var(--gutter) 36px; }
+  .columns { display: flex; flex-wrap: wrap; gap: 40px 64px; }
+  .columns > div { flex: 1 1 230px; }
+  .columns > .studio { flex: 1.4 1 280px; }
+  .name { font: 500 44px/1.05 var(--serif); letter-spacing: -0.01em; margin-bottom: 14px; }
+  h2 { font-size: 28px; margin-bottom: 12px; }
+  .ask { display: flex; flex-direction: column; align-items: flex-start; }
+  .ask h2 { margin-bottom: 6px; }
+  .ask a, .legal a { min-height: 44px; display: inline-flex; align-items: center; }
+  .end { border-top: 1px solid var(--line); margin-top: 52px; padding-top: 12px; font-size: 15px; color: var(--muted); }
+  .legal { display: flex; gap: 28px; }
+</style>

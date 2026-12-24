@@ -1,0 +1,109 @@
+{
+  "order": 7,
+  "adviceChecked": false,
+  "photo": "thread",
+  "photoPosition": "15% 60%",
+  "services": [
+    "half-legs",
+    "whole-legs",
+    "half-legs-bikini-armpits",
+    "brazilian",
+    "facial-hair",
+    "upper-lip",
+    "whole-legs-bikini",
+    "armpits",
+    "half-arms",
+    "whole-arms",
+    "back"
+  ],
+  "de": {
+    "slug": "haarentfernung",
+    "title": "Haar\u00adentfernung",
+    "short": "Haarentfernung",
+    "photoAlt": "Gesichtshaare werden mit Faden entfernt",
+    "lead": "Warmwachs für den Körper, Wachs oder Faden fürs Gesicht. Glatt für Wochen, nicht nur für Tage.",
+    "steps": [
+      {
+        "title": "Bevor Sie kommen",
+        "text": "Lassen Sie die Härchen 5 bis 6 mm wachsen, damit das Wachs greift."
+      },
+      {
+        "title": "Wachs oder Faden",
+        "text": "Warmwachs für den Körper. Fürs Gesicht wählen Sie Wachs oder Faden."
+      },
+      {
+        "title": "Beruhigende Pflege",
+        "text": "Direkt danach wird ein beruhigendes Pflegeprodukt aufgetragen."
+      }
+    ],
+    "goodFor": [
+      "Beine, Arme, Rücken und Bikinizone",
+      "Feine Gesichtshärchen",
+      "Alle, die nicht mehr rasieren mögen"
+    ],
+    "tellBefore": [
+      "Diabetes oder Blutverdünner",
+      "Cremes mit Retinol oder Säuren",
+      "Sonnenbrand oder gereizte Haut"
+    ],
+    "aftercare": [
+      "Einen Tag lang keine Sauna, Sonne oder enge Kleidung",
+      "Alle 4 bis 6 Wochen wiederkommen"
+    ],
+    "faq": [
+      {
+        "question": "Wie lang sollen die Härchen sein?",
+        "answer": "Ideal sind 5 bis 6 mm."
+      },
+      {
+        "question": "Wie oft muss ich kommen?",
+        "answer": "Alle 4 bis 6 Wochen."
+      }
+    ]
+  },
+  "en": {
+    "slug": "hair-removal",
+    "title": "Hair removal",
+    "short": "Hair removal",
+    "photoAlt": "Facial hair being removed with thread",
+    "lead": "Warm wax for the body, wax or thread for the face. Smooth for weeks, not days.",
+    "steps": [
+      {
+        "title": "Before you come",
+        "text": "Let the hair grow to 5 or 6 mm, so the wax can hold it."
+      },
+      {
+        "title": "Wax or thread",
+        "text": "Warm wax for the body. For the face you choose wax or thread."
+      },
+      {
+        "title": "Calming care",
+        "text": "A soothing product goes on straight after."
+      }
+    ],
+    "goodFor": [
+      "Legs, arms, back and bikini",
+      "Fine facial hair",
+      "Clients who are tired of shaving"
+    ],
+    "tellBefore": [
+      "Diabetes or blood thinners",
+      "Skin creams with retinol or acids",
+      "Sunburn or irritated skin"
+    ],
+    "aftercare": [
+      "No sauna, sun or tight clothes for a day",
+      "Come back every 4 to 6 weeks"
+    ],
+    "faq": [
+      {
+        "question": "How long should the hair be?",
+        "answer": "5 to 6 mm is ideal."
+      },
+      {
+        "question": "How often do I need to come?",
+        "answer": "Every 4 to 6 weeks."
+      }
+    ]
+  }
+}

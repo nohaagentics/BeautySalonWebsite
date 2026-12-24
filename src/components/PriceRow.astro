@@ -1,0 +1,34 @@
+---
+import { strings, type Lang } from '../i18n';
+import type { Offer } from '../lib/catalogue';
+
+interface Props { lang: Lang; offer: Offer; linked?: boolean }
+const { lang, offer, linked = false } = Astro.props;
+const t = strings[lang].prices;
+---
+<li class="row">
+  <div class="service">
+    <h3>{linked ? <a href={offer.href}>{offer.name}</a> : offer.name}</h3>
+    <p class="muted">{offer.text}</p>
+  </div>
+  <span>{offer.duration ?? t.noDuration}</span>
+  <span class="price">{offer.price}</span>
+  <a class="button" href="#book" data-book={offer.id} aria-label={t.bookLabel(offer.name)}>{t.book}</a>
+</li>
+
+<style>
+  .row {
+    display: grid; grid-template-columns: minmax(0, 1fr) 90px 150px 100px; gap: 8px 28px; align-items: center;
+    border-top: 1px solid var(--line); padding: 22px 0;
+  }
+  h3 { font-size: 29px; }
+  h3 a { text-decoration: none; }
+  .service p { margin-top: 4px; max-width: 520px; }
+  .price { font-weight: 600; }
+  .button { min-height: 46px; padding: 0 12px; border-color: var(--forest); color: var(--forest); }
+  @media (max-width: 720px) {
+    .row { grid-template-columns: auto 1fr auto; gap: 12px 18px; }
+    .service { grid-column: 1 / -1; }
+    .button { padding: 0 24px; }
+  }
+</style>

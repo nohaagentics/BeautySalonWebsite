@@ -1,0 +1,20 @@
+---
+import { site } from '../../data/site';
+import { paths } from '../../i18n';
+import Legal from '../../views/Legal.astro';
+---
+<Legal lang="en" title="Privacy" description="What data the Beauty Wohlen website processes, and why." alternates={paths.privacy}>
+  <p>Responsible for your data: {site.owner}, {site.name}, {site.street}, {site.postcode} {site.town}, <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  <h2>Visiting the website</h2>
+  <p>This website sets no cookies and uses no analytics or advertising services. Fonts and pictures come from our own web server. The hosting provider processes technical data such as your IP address and the time of your visit to deliver the website securely.</p>
+  <p>[Name and location of the hosting provider]</p>
+  <h2>Appointment requests and vouchers</h2>
+  <p>What you enter in the form is not stored on this website. It becomes a message that you send yourself by WhatsApp or email. We use it to reply and to arrange your appointment or voucher.</p>
+  <p>If you use WhatsApp, its provider processes your data under its own rules, also outside Switzerland. If you would rather avoid that, write us an email or call. Please do not send details about your health on WhatsApp. Talk to us in the studio instead.</p>
+  <p>[How long the studio keeps client data]</p>
+  <h2>Links to Google</h2>
+  <p>The map and review links lead to Google. Data goes to Google only when you click them.</p>
+  <h2>Your rights</h2>
+  <p>You can ask what data we hold about you and have it corrected or deleted, unless the law requires us to keep it. An email is enough. You can also contact the Federal Data Protection and Information Commissioner (FDPIC).</p>
+  <p>[Date and review of this statement]</p>
+</Legal>

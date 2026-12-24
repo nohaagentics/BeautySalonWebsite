@@ -1,0 +1,21 @@
+---
+import { site } from '../data/site';
+import { paths, type Lang } from '../i18n';
+import Page from '../layouts/Page.astro';
+
+interface Props { lang: Lang; title: string; description: string; alternates: Record<Lang, string> }
+const { lang, title, description, alternates } = Astro.props;
+---
+<Page lang={lang} title={`${title} | ${site.name}`} description={description} alternates={alternates} bookHref={`${paths.home[lang]}#book`}>
+  <article class="band">
+    <h1 class="title">{title}</h1>
+    <slot />
+  </article>
+</Page>
+
+<style>
+  article { max-width: 900px; }
+  article :global(h2) { font-size: 30px; margin: 44px 0 12px; }
+  article :global(p) { margin-top: 12px; }
+  article :global(ul) { list-style: disc; padding-left: 22px; margin-top: 12px; }
+</style>
