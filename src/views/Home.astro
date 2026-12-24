@@ -90,8 +90,8 @@ const credit = (name: string) =>
   .reviews { display: flex; flex-wrap: wrap; gap: 36px 72px; align-items: flex-start; }
   .score { flex: 1 1 260px; }
   .number { font: 500 96px/0.8 var(--serif); letter-spacing: -0.01em; font-variant-numeric: lining-nums; margin-bottom: 20px; }
-  .reviews ul { flex: 3 1 520px; min-width: 0; display: flex; flex-wrap: wrap; gap: 28px 36px; }
-  .reviews li { flex: 1 1 240px; min-width: 0; border-top: 1px solid var(--line); padding-top: 20px; }
+  .reviews ul { flex: 3 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 36px 48px; }
+  .reviews li { min-width: 0; border-top: 1px solid var(--line); padding-top: 20px; }
   .quote { font: 500 23px/1.3 var(--serif); margin: 0 0 12px; }
 
   #vijaya { display: flex; flex-wrap: wrap; background: var(--forest); color: #fff; }

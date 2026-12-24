@@ -4,6 +4,10 @@
  */
 export const reviews = [
   {
+    name: 'Noha',
+    text: 'Vijaya does an amazing job every single time. I genuinely don’t go to anyone else for my eyebrows anymore. She always asks exactly what you want and does it exactly like that while still giving her professional opinion and making it work perfectly in your favour. I’ve honestly never left feeling disappointed. She’s so kind, friendly, and welcoming, and I always feel really comfortable and at home when I’m with her. Such a lovely person and so talented at what she does — I couldn’t recommend Vijaya enough.',
+  },
+  {
     name: 'Kathi',
     text: 'I cannot recommend Vijaya highly enough, I have been coming to her for 8 years now. She is warm and professional, the atmosphere is always welcoming and relaxed. I am always 110% happy with the results of any treatments.',
   },

@@ -13,7 +13,7 @@ export const site = {
     'Radio frequency: the certificate of competence that Aargau requires',
     'Photos: replace the stock pictures or confirm their licence',
     'Vijaya: portrait, a few words of introduction, training and experience',
-    'Reviews: the four clients agree to be quoted (reviews.ts)',
+    'Reviews: the quoted clients agree to be quoted (reviews.ts)',
     'Impressum and privacy text: legal form, company number, hosting provider, retention',
     'Yearly closing days and booking time windows in site.ts',
   ],
