@@ -35,8 +35,8 @@ export const en: Strings = {
     summary: '5.0 from 32 Google reviews',
     count: '32 reviews on Google',
     link: 'Read them on Google',
-    placeholder: (n) => `[Client review ${n}, word for word from Google]`,
-    name: '[First name]',
+    source: 'Google review',
+    language: '',
   },
   skin: {
     title: 'What would you like to work on?',
@@ -60,16 +60,13 @@ export const en: Strings = {
     bookLabel: (name) => `Book ${name}`,
     showAll: (n) => `Show all ${n}`,
     showFewer: 'Show fewer',
-    noDuration: '[time]',
     from: 'From',
     to: 'to',
   },
   vijaya: {
     title: 'You are in Vijaya’s hands',
     text: 'Vijaya Müntener is the person behind Beauty Wohlen, from your first question to your treatment.',
-    portrait: '[Portrait of Vijaya in the studio]',
-    words: '[Two or three sentences in Vijaya’s own words: why this work, and what clients can expect]',
-    training: '[Training, years of experience and certificates]',
+    alt: 'Hands giving a client an eye treatment',
   },
   visits: {
     title: 'Your first three visits',
@@ -103,7 +100,7 @@ export const en: Strings = {
     otherDay: 'Another day',
     pickDay: 'Choose a date',
     time: 'Time',
-    closed: 'The studio is closed that day. Please choose another day.',
+    closed: 'The studio is closed that day. Choose another day, or ask Vijaya directly about an exception.',
     missingDay: 'Please choose a date from tomorrow onwards.',
     missingName: 'Please enter your name.',
     name: 'Your name',
@@ -147,7 +144,7 @@ export const en: Strings = {
     legalNotice: 'Legal notice',
     privacy: 'Privacy',
     draft:
-      'Draft, not published yet. Photos are stock pictures from the current website. Prices come from its price list and still need confirming. Text in square brackets is waiting for the studio.',
+      'First version, not published yet. Photos are stock pictures from the current website. Prices come from its price list and still need confirming.',
     draftAdvice: 'Vijaya still needs to check the steps and the advice on this page.',
   },
   notFound: {

@@ -6,9 +6,6 @@ import Legal from '../views/Legal.astro';
 <Legal lang="de" title="Impressum" description="Angaben zum Kosmetikstudio Beauty Wohlen." alternates={paths.legalNotice}>
   <p>{site.name}<br />{site.owner}<br />{site.street}<br />{site.postcode} {site.town}<br />Schweiz</p>
   <p>Telefon: <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a><br />E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a></p>
-  <p>[Rechtsform und UID-Nummer, falls vorhanden]</p>
   <h2>Hinweis zu den Behandlungen</h2>
   <p>Alle Behandlungen sind kosmetisch und ersetzen keinen Arztbesuch.</p>
-  <h2>Bilder</h2>
-  <p>[Bildnachweis, sobald die endgültigen Fotos feststehen]</p>
 </Legal>

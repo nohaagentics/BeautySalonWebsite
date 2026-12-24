@@ -6,9 +6,6 @@ import Legal from '../../views/Legal.astro';
 <Legal lang="en" title="Legal notice" description="Who runs the Beauty Wohlen studio and website." alternates={paths.legalNotice}>
   <p>{site.name}<br />{site.owner}<br />{site.street}<br />{site.postcode} {site.town}<br />Switzerland</p>
   <p>Phone: <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a><br />Email: <a href={`mailto:${site.email}`}>{site.email}</a></p>
-  <p>[Legal form and company number, if there is one]</p>
   <h2>About the treatments</h2>
   <p>All treatments are cosmetic and do not replace a visit to a doctor.</p>
-  <h2>Pictures</h2>
-  <p>[Picture credits, once the final photos are chosen]</p>
 </Legal>

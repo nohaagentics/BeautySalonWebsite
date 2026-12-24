@@ -33,8 +33,8 @@ export const de = {
     summary: '5,0 bei 32 Google-Bewertungen',
     count: '32 Bewertungen auf Google',
     link: 'Auf Google lesen',
-    placeholder: (n: number) => `[Kundenstimme ${n}, wörtlich von Google]`,
-    name: '[Vorname]',
+    source: 'Google-Bewertung',
+    language: 'auf Englisch',
   },
   skin: {
     title: 'Was wünschen Sie sich für Ihre Haut?',
@@ -58,17 +58,13 @@ export const de = {
     bookLabel: (name: string) => `${name} buchen`,
     showAll: (n: number) => `Alle ${n} anzeigen`,
     showFewer: 'Weniger anzeigen',
-    noDuration: '[Dauer]',
     from: 'Ab',
     to: 'bis',
   },
   vijaya: {
     title: 'In Vijayas Händen',
     text: 'Vijaya Müntener steht hinter Beauty Wohlen, von Ihrer ersten Frage bis zu Ihrer Behandlung.',
-    portrait: '[Porträt von Vijaya im Studio]',
-    words:
-      '[Zwei oder drei Sätze in Vijayas eigenen Worten: warum dieser Beruf, und was Kundinnen und Kunden erwartet]',
-    training: '[Ausbildung, Berufserfahrung und Zertifikate]',
+    alt: 'Hände bei einer Augenbehandlung im Gesicht einer Kundin',
   },
   visits: {
     title: 'Ihre ersten drei Besuche',
@@ -105,7 +101,7 @@ export const de = {
     otherDay: 'Anderer Tag',
     pickDay: 'Datum wählen',
     time: 'Zeitfenster',
-    closed: 'An diesem Tag ist das Studio geschlossen. Bitte wählen Sie einen anderen Tag.',
+    closed: 'An diesem Tag ist das Studio geschlossen. Wählen Sie einen anderen Tag, oder fragen Sie Vijaya direkt nach einer Ausnahme.',
     missingDay: 'Bitte wählen Sie ein Datum ab morgen.',
     missingName: 'Bitte geben Sie Ihren Namen ein.',
     name: 'Ihr Name',
@@ -149,7 +145,7 @@ export const de = {
     legalNotice: 'Impressum',
     privacy: 'Datenschutz',
     draft:
-      'Entwurf, noch nicht veröffentlicht. Die Fotos sind Agenturbilder der heutigen Website. Die Preise stammen aus der heutigen Preisliste und sind noch zu bestätigen. Text in eckigen Klammern wartet auf das Studio.',
+      'Erste Fassung, noch nicht veröffentlicht. Die Fotos sind Agenturbilder der heutigen Website. Die Preise stammen aus der heutigen Preisliste und sind noch zu bestätigen.',
     draftAdvice: 'Vijaya muss Ablauf und Ratschläge auf dieser Seite noch prüfen.',
   },
   notFound: {

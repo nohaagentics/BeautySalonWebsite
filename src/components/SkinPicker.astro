@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { strings, type Lang } from '../i18n';
-import { getOffers } from '../lib/catalogue';
+import { formatFacts, getOffers } from '../lib/catalogue';
 import { photos } from '../lib/photos';
 
 interface Props { lang: Lang }
@@ -41,7 +41,7 @@ const suggestions = (
             <p class="muted">{t.suggest}</p>
             <h3>{offer.name}</h3>
             <p>{offer.text}</p>
-            <p class="facts">{offer.duration ?? strings[lang].prices.noDuration}, {offer.price}</p>
+            <p class="facts">{formatFacts(offer)}</p>
             <a class="button primary" href="#book" data-book={offer.id}>{t.book}</a>
             <a class="link" href={offer.href}>{t.more}</a>
           </div>

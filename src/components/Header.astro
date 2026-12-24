@@ -24,7 +24,7 @@ const links = [
   </nav>
   <div class="side">
     <a class="button small voucher" href={`${home}#vouchers`}>{t.nav.voucher}</a>
-    <a class="button small primary" href={bookHref}>{t.nav.book}</a>
+    <a class="button small primary book" href={bookHref}>{t.nav.book}</a>
     <details>
       <summary aria-label={t.nav.menu}>
         <svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M3 9h20M3 17h20" /></svg>
@@ -69,11 +69,5 @@ const links = [
     background: var(--paper); border-bottom: 1px solid #e2d9ca; font-size: 19px;
   }
   @media (max-width: 1160px) { .wide { display: none; } details { display: block; } }
-  @media (max-width: 720px) { .voucher { display: none; } }
-  @media (max-width: 380px) {
-    header { gap: 8px; }
-    .name { font-size: 26px; }
-    .side { gap: 4px; }
-    .side .button { padding: 0 16px; }
-  }
+  @media (max-width: 720px) { .voucher, .book { display: none; } }
 </style>

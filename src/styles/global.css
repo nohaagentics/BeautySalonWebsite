@@ -25,6 +25,8 @@ img { display: block; max-width: 100%; }
 a { color: inherit; }
 a:hover { text-decoration: underline; }
 button, input, select { font: inherit; color: inherit; border-radius: 0; }
+blockquote::before { content: open-quote; }
+blockquote::after { content: close-quote; }
 button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--wood); outline-offset: 3px; }
 [hidden] { display: none !important; }

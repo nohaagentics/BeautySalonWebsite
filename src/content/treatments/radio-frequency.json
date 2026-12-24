@@ -49,10 +49,6 @@
       {
         "question": "Tut es weh?",
         "answer": "Sie spüren eine gleichmässige Wärme. Sagen Sie Vijaya sofort, wenn es zu warm wird."
-      },
-      {
-        "question": "Wer führt die Behandlung durch?",
-        "answer": "[Vijayas Sachkundenachweis für Radiofrequenz, sobald bestätigt]"
       }
     ]
   },
@@ -99,10 +95,6 @@
       {
         "question": "Does it hurt?",
         "answer": "You feel a steady warmth. Tell Vijaya at once if it gets too warm."
-      },
-      {
-        "question": "Who carries it out?",
-        "answer": "[Vijaya’s radio frequency certificate, once confirmed]"
       }
     ]
   }

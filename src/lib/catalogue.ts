@@ -18,6 +18,11 @@ export interface Offer {
   href: string;
 }
 
+/** "1 h, CHF 140", or only the price while the duration is unknown. */
+export function formatFacts(offer: Offer): string {
+  return [offer.duration, offer.price].filter(Boolean).join(', ');
+}
+
 export async function getTreatments(): Promise<Treatment[]> {
   return (await getCollection('treatments')).sort((a, b) => a.data.order - b.data.order);
 }
@@ -73,6 +78,6 @@ export async function getTreatmentOffers(treatment: Treatment, lang: Lang): Prom
 export async function getHeadline(treatment: Treatment, lang: Lang): Promise<string> {
   const services = await getEntries(treatment.data.services);
   const [first] = await getTreatmentOffers(treatment, lang);
-  if (services.every((s) => s.data.minutes !== null)) return `${first.duration}, ${first.price}`;
+  if (services.every((s) => s.data.minutes !== null)) return formatFacts(first);
   return `${strings[lang].prices.from} CHF ${Math.min(...services.map((s) => s.data.price.from))}`;
 }

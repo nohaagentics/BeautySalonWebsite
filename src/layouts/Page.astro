@@ -7,6 +7,7 @@ import { getImage } from 'astro:assets';
 import clay from '../assets/photos/clay.jpg';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import MobileBar from '../components/MobileBar.astro';
 import { hours, site } from '../data/site';
 import { strings, type Lang } from '../i18n';
 
@@ -53,7 +54,7 @@ const studio = {
 <html lang={strings[lang].locale}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {!site.launched && <meta name="robots" content="noindex" />}
@@ -78,5 +79,6 @@ const studio = {
     <Header lang={lang} alternate={alternates[lang === 'de' ? 'en' : 'de']} bookHref={bookHref} />
     <main id="main"><slot /></main>
     <Footer lang={lang} draftNote={draftNote} />
+    <MobileBar lang={lang} bookHref={bookHref} />
   </body>
 </html>

@@ -11,7 +11,7 @@ const t = strings[lang].prices;
     <h3>{linked ? <a href={offer.href}>{offer.name}</a> : offer.name}</h3>
     <p class="muted">{offer.text}</p>
   </div>
-  <span>{offer.duration ?? t.noDuration}</span>
+  <span>{offer.duration}</span>
   <span class="price">{offer.price}</span>
   <a class="button" href="#book" data-book={offer.id} aria-label={t.bookLabel(offer.name)}>{t.book}</a>
 </li>

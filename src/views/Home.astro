@@ -6,6 +6,7 @@ import PriceList from '../components/PriceList.astro';
 import SkinPicker from '../components/SkinPicker.astro';
 import Stars from '../components/Stars.astro';
 import Voucher from '../components/Voucher.astro';
+import { aboutVijaya, reviews } from '../data/reviews';
 import { site } from '../data/site';
 import { paths, strings, type Lang } from '../i18n';
 import Page from '../layouts/Page.astro';
@@ -14,6 +15,8 @@ import { photos } from '../lib/photos';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = strings[lang];
+const credit = (name: string) =>
+  [name, t.reviews.source, t.reviews.language].filter(Boolean).join(', ');
 ---
 <Page lang={lang} title={t.home.title} description={t.home.description} alternates={paths.home}>
   <section class="hero">
@@ -40,10 +43,10 @@ const t = strings[lang];
       <a class="link" href={site.mapsUrl}>{t.reviews.link}</a>
     </div>
     <ul>
-      {[1, 2, 3].map((n) => (
+      {reviews.map((review) => (
         <li>
-          <p class="quote">{t.reviews.placeholder(n)}</p>
-          <p class="muted">{t.reviews.name}</p>
+          <blockquote class="quote" lang="en">{review.text}</blockquote>
+          <p class="muted">{credit(review.name)}</p>
         </li>
       ))}
     </ul>
@@ -53,12 +56,12 @@ const t = strings[lang];
   <PriceList lang={lang} />
 
   <section id="vijaya">
-    <div class="portrait"><p>{t.vijaya.portrait}</p></div>
+    <Image class="photo" src={photos.eyes} alt={t.vijaya.alt} widths={[590, 1180]} sizes="(max-width: 720px) 100vw, 46vw" />
     <div class="about">
       <h2 class="title">{t.vijaya.title}</h2>
       <p class="lead">{t.vijaya.text}</p>
-      <p class="words">{t.vijaya.words}</p>
-      <p>{t.vijaya.training}</p>
+      <blockquote class="words" lang="en">{aboutVijaya.text}</blockquote>
+      <p>{credit(aboutVijaya.name)}</p>
     </div>
   </section>
 
@@ -89,13 +92,13 @@ const t = strings[lang];
   .number { font: 500 96px/0.8 var(--serif); letter-spacing: -0.01em; font-variant-numeric: lining-nums; margin-bottom: 20px; }
   .reviews ul { flex: 3 1 520px; min-width: 0; display: flex; flex-wrap: wrap; gap: 28px 36px; }
   .reviews li { flex: 1 1 240px; min-width: 0; border-top: 1px solid var(--line); padding-top: 20px; }
-  .quote { font: 500 25px/1.25 var(--serif); color: var(--muted); margin-bottom: 12px; }
+  .quote { font: 500 23px/1.3 var(--serif); margin: 0 0 12px; }
 
   #vijaya { display: flex; flex-wrap: wrap; background: var(--forest); color: #fff; }
-  .portrait { flex: 1 1 340px; min-width: 0; height: clamp(310px, 46vw, 660px); padding: 20px; display: flex; align-items: center; justify-content: center; text-align: center; background: #cbb08f; color: var(--ink); }
+  #vijaya .photo { flex: 1 1 340px; min-width: 0; height: clamp(310px, 46vw, 660px); object-fit: cover; object-position: 60% 50%; }
   .about { flex: 1.2 1 340px; min-width: 0; padding: clamp(52px, 6vw, 96px) var(--gutter); display: flex; flex-direction: column; justify-content: center; gap: 24px; color: #e3e8e4; }
   .about .title, .about .lead { color: #fff; max-width: 520px; }
-  .words { font: 500 28px/1.3 var(--serif); max-width: 540px; color: #e9dcc6; }
+  .words { margin: 0; font: 500 28px/1.3 var(--serif); max-width: 540px; color: #e9dcc6; }
 
   .visits ol { position: relative; display: flex; flex-wrap: wrap; gap: 36px 56px; margin-top: 48px; }
   .visits ol::before { content: ''; position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: var(--wood); }

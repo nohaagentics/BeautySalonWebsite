@@ -1,7 +1,7 @@
 ---
 import { site } from '../data/site';
 import { strings, type Lang } from '../i18n';
-import { categories, getOffers, type Offer } from '../lib/catalogue';
+import { categories, formatFacts, getOffers } from '../lib/catalogue';
 
 /**
  * A booking request sent through the visitor's own WhatsApp or email.
@@ -15,7 +15,6 @@ const t = strings[lang].booking;
 const prices = strings[lang].prices;
 const groups = categories.map((id) => ({ id, offers: offers.filter((o) => o.category === id) }));
 const current = offers.find((o) => o.id === selected) ?? offers[0];
-const details = (offer: Offer) => [offer.duration, offer.price].filter(Boolean).join(', ');
 const messages = {
   locale: strings[lang].locale,
   otherDay: t.otherDay, closed: t.closed, missingDay: t.missingDay, missingName: t.missingName,
@@ -39,12 +38,12 @@ export type BookingMessages = typeof messages;
           {groups.map((group) => (
             <optgroup label={prices.categories[group.id]}>
               {group.offers.map((offer) => (
-                <option value={offer.id} data-details={details(offer)} selected={offer.id === current.id}>{offer.name}</option>
+                <option value={offer.id} data-details={formatFacts(offer)} selected={offer.id === current.id}>{offer.name}</option>
               ))}
             </optgroup>
           ))}
         </select>
-        <p data-details>{details(current)}</p>
+        <p data-details>{formatFacts(current)}</p>
       </div>
     </div>
     <div class="when">
